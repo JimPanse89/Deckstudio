@@ -1,0 +1,33 @@
+// Offline tests. No network or iOS permissions needed.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const src=fs.readFileSync(path.join(__dirname,'Deckstudio_SecretLair.js'),'utf8')
+const AsyncFunction=(async()=>{}).constructor
+new AsyncFunction(src)
+const {parseMana,embeddedPage,deckLink,stats}=new Function(src.split('try{await start()}')[0]+';return {parseMana,embeddedPage,deckLink,stats}')()
+const html=embeddedPage()
+for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(m[1])
+const ids=Array.from(html.matchAll(/\bid="([^"]+)"/g),m=>m[1])
+assert.equal(new Set(ids).size,ids.length)
+assert(!src.includes('deckstudio-v2.json'))
+const demo='https://manabox.app/decks/demo_only'
+assert.equal(deckLink(demo+'?q=a'),demo)
+assert.throws(()=>deckLink('https://manabox.app.invalid/decks/demo'))
+assert.deepEqual(stats({bracketTag:'R', cards:[{gameChanger:true}], combos:[]}),{bracket:'4',gc:'1',two:'0'})
+const card=(setId,quantity=1,boardCategory=3,name='Sample')=>({setId,name,quantity,boardCategory,colorIdentity:'BUW'})
+const fixture=(cards,n=100)=>parseMana("<astro-island props='"+JSON.stringify({deck:{cards}})+"'></astro-island>"+n+' cards',demo)
+const rows=[card('SLD',1,0),card(' sld ',3),card('slz'),card('slu'),card('slp'),card('slc'),
+ card('slx'),card('slci'),card('m21',90),card('sld',9,4),card('sld',8,5)]
+const d=fixture(rows)
+assert.equal(d.count,100)
+assert.equal(d.verified,true)
+assert.equal(d.sl,'8')
+assert.equal(d.sld,'4')
+assert.equal(d.lair.rows.length,6)
+assert.deepEqual(d.payload.commanders,[{card:'Sample',quantity:1}])
+assert.equal(fixture([card('cmm',1,0),card('ltr',99)]).sl,'0')
+assert.equal(fixture([card('sld',1,0),card(undefined,99)]).sl,'')
+assert.equal(fixture([card('sld',1,0),card(null,99)]).lair.unknown,99)
+assert.equal(fixture(rows,101).verified,false)
+assert.throws(()=>fixture([card('sld',1,0),card('sld',0)]))
+assert.throws(()=>parseMana('',demo))
+console.log('PASS | syntax, URL, stats, versions, quantities, zones, missing sets, zero, storage')

@@ -1,6 +1,6 @@
 qrcode-generator 1.4.4
 https://www.npmjs.com/package/qrcode-generator/v/1.4.4
-Included in Deckstudio2.js without the CommonJS/AMD export wrapper.
+Included in Deckstudio2.js, Deckstudio_SecretLair.js and Offline_Editor.html without the CommonJS/AMD export wrapper.
 
 MIT License
 Copyright (c) 2009 Kazuhiko Arase

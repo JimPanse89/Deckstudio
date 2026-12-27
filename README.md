@@ -2,13 +2,21 @@
 
 <img src="./Vorschau_WebKit.png" width="228" align="right" alt="WebKit simulation of the German editor with the fictional Nachtflug example">
 
-**2.0.0-beta.2 · iPhone · German interface**
+**iPhone · German interface · [Classic 2.0.0-beta.2](Deckstudio2.js) · [Secret Lair 2.1.0-beta.1](Deckstudio_SecretLair.js)**
 
 Turn a shared ManaBox deck into a label for a Commander deck box. Choose the title, Commander, colours, four stats and an optional QR code. You can also build a label offline. Deckstudio exports a PNG. **NFC-D3-Pro handles the physical transfer** to the compatible E-Ink lid.
 
 [Deutsch](#deutsch) · [Script](Deckstudio2.js) · [Change log](CHANGELOG.md)
 
 ## English
+
+### Secret Lair counter · optional beta
+
+Install [Deckstudio_SecretLair.js](Deckstudio_SecretLair.js) in iCloud Drive → Scriptable alongside the classic script. It uses a separate collection, `deckstudio-secret-lair-v1.json`. Import a shared ManaBox link and open **Werte → Import prüfen** to check the selected printings. Under **Design**, choose **Secret Lair groß anzeigen** for a large fraction or select **Secret Lair** or **Nur SLD** in any of the four slots. Save the PNG and transfer it as described below.
+
+**SL** counts copies from SLD, SLC, SLU, SLP and SLZ in the command zone and main deck, including basic lands. **Nur SLD** counts only SLD. The denominator is the imported card count. Other editions of the same card and SLX are excluded. Both fields stay blank if a required set code is missing. Counting runs locally, without Spellbook. [Download the offline editor](Offline_Editor.html) and open it in a browser to try manual entry with fictional data.
+
+### Classic setup and NFC transfer
 
 [Download the Commander deck box and both sliding lids on MakerWorld](https://makerworld.com/en/models/3908745-commander-deck-box-swappable-nfc-e-ink-lid#profileId-4538395).
 
@@ -26,6 +34,12 @@ The Rivendell HueForge panel shown in the deck box photos is based on [Lord of t
 <br clear="all">
 
 ## Deutsch
+
+### Secret-Lair-Zähler · optionale Beta
+
+[Deckstudio_SecretLair.js](Deckstudio_SecretLair.js) zusätzlich in **iCloud Drive → Scriptable** kopieren. Die Beta verwendet eine eigene Sammlung. Nach dem ManaBox-Import unter **Werte → Import prüfen** die Druckausgaben kontrollieren. Unter **Design** die Großansicht wählen oder **Secret Lair** bzw. **Nur SLD** in eines der vier Felder setzen. Der Zähler funktioniert ohne Spellbook.
+
+[Anleitung und Zählweise](SecretLair_DE.md) · [Offline-Editor für manuelle Eingaben](Offline_Editor.html) · [Klassische Version](Deckstudio2.js)
 
 [Commander-Deckbox und beide Schiebedeckel auf MakerWorld herunterladen](https://makerworld.com/de/models/3908745-commander-deck-box-swappable-nfc-e-ink-lid#profileId-4538395).
 
@@ -72,7 +86,9 @@ Ein Scriptable-Widget hinzufügen und **Deckstudio2** als Skript wählen. Für e
 
 The distributed script is the complete source. No build step, separate HTML, npm packages or API keys are needed. Run `node test.cjs` with Node.js 18+ for offline checks against a synthetic deck. The tests exercise parsing, link validation and stat mapping. They do not operate an iPhone or NFC hardware.
 
-The screenshot is a WebKit simulation. Editor startup was confirmed on an iPhone. End-to-end operation with other phones, module revisions or live services remains unverified.
+Run `node test-secret-lair.cjs` for the additional set, quantity and deck-zone tests. The Secret Lair beta has been tested with saved ManaBox pages and a simulated Scriptable bridge. Physical iPhone and NFC testing of this beta is pending.
+
+The screenshot is a WebKit simulation. Editor startup of the classic version was confirmed on an iPhone. End-to-end operation with other phones, module revisions or live services remains unverified.
 
 ## Licensing
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0-beta.1 · Secret Lair
+
+- Added a standalone Scriptable version with its own local collection. The classic script is unchanged.
+- Count selected ManaBox printings in the command zone and main deck. Inspect the card list, choose the five-set count or SLD only, and display the result in a slot or as a large fraction.
+- Added a manual offline editor, German setup guide and offline tests. Device testing is pending.
+
 ## 2.0.0-beta.2
 
 - The embedded page now starts the editor itself. The Scriptable bridge connects once the window is presented.
