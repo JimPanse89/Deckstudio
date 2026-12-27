@@ -86,7 +86,7 @@ Ein Scriptable-Widget hinzufügen und **Deckstudio2** als Skript wählen. Für e
 
 The distributed script is the complete source. No build step, separate HTML, npm packages or API keys are needed. Run `node test.cjs` with Node.js 18+ for offline checks against a synthetic deck. The tests exercise parsing, link validation and stat mapping. They do not operate an iPhone or NFC hardware.
 
-Run `node test-secret-lair.cjs` for the additional set, quantity and deck-zone tests. The Secret Lair beta has been tested with saved ManaBox pages and a simulated Scriptable bridge. Physical iPhone and NFC testing of this beta is pending.
+Run `node test-secret-lair.cjs` for the additional set, quantity and deck-zone tests. The Secret Lair beta has been tested with saved ManaBox pages and a simulated Scriptable bridge. The builder confirmed a successful test on their iPhone and NFC E Ink lid. Photos show the counter in both the four-field layout and the large fraction layout. Other hardware configurations remain unverified.
 
 The screenshot is a WebKit simulation. Editor startup of the classic version was confirmed on an iPhone. End-to-end operation with other phones, module revisions or live services remains unverified.
 

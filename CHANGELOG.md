@@ -4,7 +4,8 @@
 
 - Added a standalone Scriptable version with its own local collection. The classic script is unchanged.
 - Count selected ManaBox printings in the command zone and main deck. Inspect the card list, choose the five-set count or SLD only, and display the result in a slot or as a large fraction.
-- Added a manual offline editor, German setup guide and offline tests. Device testing is pending.
+- Added a manual offline editor, German setup guide and offline tests.
+- The builder confirmed both counter layouts on the physical E Ink lid after transfer from an iPhone.
 
 ## 2.0.0-beta.2
 
