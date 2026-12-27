@@ -12,6 +12,8 @@ Turn a shared ManaBox deck into a label for a Commander deck box. Choose the tit
 
 [Download the Commander deck box and both sliding lids on MakerWorld](https://makerworld.com/en/models/3908745-commander-deck-box-swappable-nfc-e-ink-lid#profileId-4538395).
 
+The Rivendell HueForge panel shown in the deck box photos is based on [Lord of the Rings – Rivendell Postcard](https://makerworld.com/en/models/1550549-lord-of-the-rings-rivendell-postcard) by [Serics (@crsdefiance)](https://makerworld.com/en/@crsdefiance). The panel file is available separately from the designer.
+
 1. Install [Scriptable](https://scriptable.app/) on your iPhone. On GitHub, choose **Code → Download ZIP**. Unzip it in Files and copy **Deckstudio2.js** into **iCloud Drive → Scriptable**. Alternatively, open the raw script and paste its entire contents into a new Scriptable script named **Deckstudio2**. The editor and QR library are bundled.
 2. Run **Deckstudio2** in Scriptable and tap **Editor öffnen**. Paste one shared link of the form `https://manabox.app/decks/<id>` and tap **Von ManaBox laden**. Check the imported values. For an offline trial, tap **Beispiel laden** or type your own details.
 3. Use **Werte** to edit stats and **Design** to select a layout, text size, four fields and export format. **Deck sichern** saves to the local collection. **In Fotos sichern** saves the image to Photos. Allow photo access when prompted.
@@ -26,6 +28,8 @@ Turn a shared ManaBox deck into a label for a Commander deck box. Choose the tit
 ## Deutsch
 
 [Commander-Deckbox und beide Schiebedeckel auf MakerWorld herunterladen](https://makerworld.com/de/models/3908745-commander-deck-box-swappable-nfc-e-ink-lid#profileId-4538395).
+
+Das HueForge-Seitenteil mit dem Rivendell-Motiv auf den Deckbox-Fotos basiert auf der [Bruchtal-Postkarte](https://makerworld.com/de/models/1550549-lord-of-the-rings-rivendell-postcard) von [Serics (@crsdefiance)](https://makerworld.com/de/@crsdefiance). Die Druckdatei für dieses Motiv ist separat beim Designer erhältlich.
 
 ### Installation und erster Import
 
